@@ -1,0 +1,16 @@
+# Docker / sistema
+*.log
+
+# Dependências
+node_modules/
+vendor/
+
+# Variáveis sensíveis
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Cache PHP
+*.cache

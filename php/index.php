@@ -1,21 +1,7 @@
 <?php
-session_start();
+include 'conexao.php';
 
-if (!isset($_SESSION['dados'])) {
-    $_SESSION['dados'] = [];
-}
-
-// quando enviar o formulário
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    $novo = [
-        "nome" => $_POST["nome"],
-        "sobrenome" => $_POST["sobrenome"],
-        "endereco" => $_POST["endereco"]
-    ];
-
-    $_SESSION['dados'][] = $novo;
-}
+$result = $conn->query("SELECT * FROM pessoas");
 ?>
 
 <!DOCTYPE html>
@@ -79,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <h2>Cadastro</h2>
 
-<form method="POST">
+<form action="cadastrar.php" method="POST">
     <input type="text" name="nome" placeholder="Nome" required><br>
     <input type="text" name="sobrenome" placeholder="Sobrenome" required><br>
     <input type="text" name="endereco" placeholder="Endereço" required><br>
@@ -90,18 +76,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <table>
     <tr>
+        <th>ID</th>
         <th>Nome</th>
         <th>Sobrenome</th>
         <th>Endereço</th>
     </tr>
 
-    <?php foreach ($_SESSION['dados'] as $dado): ?>
+    <?php while ($row = $result->fetch_assoc()): ?>
     <tr>
-        <td><?= $dado["nome"] ?></td>
-        <td><?= $dado["sobrenome"] ?></td>
-        <td><?= $dado["endereco"] ?></td>
+        <td><?= $row["id"] ?></td>
+        <td><?= $row["nome"] ?></td>
+        <td><?= $row["sobrenome"] ?></td>
+        <td><?= $row["endereco"] ?></td>
     </tr>
-    <?php endforeach; ?>
+    <?php endwhile; ?>
 
 </table>
 

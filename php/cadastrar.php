@@ -16,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($stmt->execute()) {
 
-        // REDIRECT FORÇADO (EVITA DUPLICAÇÃO 100%)
         header("Location: index.php?status=ok");
         exit;
 
